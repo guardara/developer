@@ -51,7 +51,7 @@ Only new findings are sent. The ones you have when you add the channel, change i
 Every event has a `finding` with all the fields above. The last two events have one more object next to it:
 
 - `"fix": {"paths": 7, "riskPoints": 45}` is the number of attack paths that the change breaks, and the risk points it takes off open findings.
-- `"coverage": {"state": "failing", "previous": "ok"}` is how well it is scanned now, and how well before: `ok`, `on_demand`, `never`, `partial`, `gap`, `stale`, `failing` or `silent`. Both can be the same when a Guardara Sensor no longer covers one of its accounts.
+- `"coverage": {"state": "failing", "previous": "ok"}` is how well it is scanned now, and how well before: `ok`, `on_demand`, `never`, `partial`, `gap`, `stale`, `failing` or `silent`. Both can be the same when a Guardara Sensor no longer covers one of its accounts, and `reasons` says which.
 
 `key` says what the message is about:
 
@@ -137,8 +137,8 @@ The check also refuses messages that are more than five minutes old, so that nob
 
 - Answer with a `2xx` status within 15 seconds, also to messages that you ignore, and do slow work afterwards. A redirect counts as a failure.
 - If your service doesn't accept a finding, Guardara AI tries again after a later scan, three times in all, and the findings behind it wait. **Settings → Notifications** shows the last error.
-- With frequent scans, the three tries can be over within half an hour. After a longer outage, ask the [API](https://api.guardara.ai/findings/) for what you missed.
-- `coverage.dropped`, and what someone sends you by hand, get only one try.
+- The three tries can be over within minutes. After an outage, ask the [API](https://api.guardara.ai/findings/) for what you missed.
+- `coverage.dropped`, and what someone sends you by hand, get only one try. **Settings → Notifications** doesn't show when that one fails.
 - A message can come twice when your answer gets lost. Before you open a ticket for a finding, check whether you have one for the same `key`. Don't do that for `coverage.dropped`, or you miss the next drop.
 - After a scan, a channel gets at most 10 findings. The others follow after the next scans.
 - You are not told when something was fixed, or when it comes back. The API shows that: see [notice what was fixed](/paging/#notice-what-was-fixed).

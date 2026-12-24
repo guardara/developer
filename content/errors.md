@@ -75,4 +75,5 @@ if errors.As(err, &refused) {
 } else if err != nil {
 	log.Fatal("the API could not be reached: ", err)
 }
+fmt.Println("read", len(findings), "findings")
 ```
