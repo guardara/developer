@@ -1,0 +1,6 @@
+guardara @ git+https://github.com/guardara/guardara-python@v0.1.0
+
+# To check and test the examples
+mypy
+pytest
+ruff

@@ -1,0 +1,11 @@
+# For the examples only.
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF005"]
+
+[tool.mypy]
+strict = true
+files = ["examples"]
