@@ -15,7 +15,7 @@ You need to be an owner or admin. Your service needs an `https://` address that 
 3. Choose **Add channel**, and copy the signing secret that Guardara AI makes for you. It is shown only once.
 4. Choose **Send test**. Your service gets a message with `test` as the `key`.
 
-Only new findings are sent. The ones you have when you add the channel, change its risk score or turn it on again are not, even if they came while it was off.
+Findings that already have that risk score when you add the channel, change its risk score or turn it on again are not sent, even if they came while it was off. One that reaches the score later is sent, however old it is.
 
 ## What it sends
 
@@ -61,10 +61,10 @@ Every event has a `finding` with all the fields above. The last two events have 
 | `cloud:51220` | The [cloud check](https://api.guardara.ai/cloud-checks/) with this `id` in the API |
 | `ci:...` | A code finding on one branch. It isn't in the API, and a secret gets a new key when it moves to another line |
 | `fix:...` | The change with the `key` that follows, in [what to fix first](https://api.guardara.ai/attack-paths/#list-what-to-fix-first) |
-| `coverage:...` | What is no longer scanned as well. The next drop of the same account has the same key |
+| `coverage:...` | What is no longer scanned as well, such as an account's disks in one region. Its next drop has the same key |
 
 - `riskScore` is `null` for every event except `finding.high_risk`. `resource`, `where` and `reasons` can be empty.
-- `title`, `resource`, `where` and `reasons` are texts to show to people. Names in them come from what was scanned, and an attacker may have chosen them, so escape them before you show them in a page.
+- `title`, `resource`, `where` and `reasons` are texts to show to people. Names in them, and in a `fix:` key, come from what was scanned, and an attacker may have chosen them, so escape them before you show them in a page.
 
 ## Check the signature
 
@@ -137,8 +137,8 @@ The check also refuses messages that are more than five minutes old, so that nob
 
 - Answer with a `2xx` status within 15 seconds, also to messages that you ignore, and do slow work afterwards. A redirect counts as a failure.
 - If your service doesn't accept a finding, Guardara AI tries again after a later scan, three times in all, and the findings behind it wait. **Settings → Notifications** shows the last error.
-- The three tries can be over within minutes. After an outage, ask the [API](https://api.guardara.ai/findings/) for what you missed.
+- The three tries can be over within minutes. After an outage, look for what you missed in the API's [findings](https://api.guardara.ai/findings/) and [cloud checks](https://api.guardara.ai/cloud-checks/).
 - `coverage.dropped`, and what someone sends you by hand, get only one try. **Settings → Notifications** doesn't show when that one fails.
 - A message can come twice when your answer gets lost. Before you open a ticket for a finding, check whether you have one for the same `key`. Don't do that for `coverage.dropped`, or you miss the next drop.
 - After a scan, a channel gets at most 10 findings. The others follow after the next scans.
-- You are not told when something was fixed, or when it comes back. The API shows that: see [notice what was fixed](/paging/#notice-what-was-fixed).
+- You are not told when something was fixed, and not always when it comes back. The API shows that: see [notice what was fixed](/paging/#notice-what-was-fixed).
